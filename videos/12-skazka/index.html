@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>My Warm Box — Сказка о посылке</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&family=Caveat:wght@600;700&display=block" rel="stylesheet">
+<script src="../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../node_modules/gsap/dist/MorphSVGPlugin.min.js"></script>
+<script src="../node_modules/gsap/dist/DrawSVGPlugin.min.js"></script>
+<script src="../node_modules/gsap/dist/SplitText.min.js"></script>
+<script src="../node_modules/gsap/dist/MotionPathPlugin.min.js"></script>
+<script src="../node_modules/gsap/dist/CustomEase.min.js"></script>
+<style>
+  html, body { margin: 0; padding: 0; background: #1b1512; }
+  #wrap { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  body.preview { display: flex; justify-content: center; align-items: flex-start; }
+  body.preview #wrap { transform-origin: top center; }
+  svg#stage { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+  .serif { font-family: 'Lora', serif; }
+  .hand { font-family: 'Caveat', cursive; }
+  .txt { position: absolute; left: 0; width: 1080px; text-align: center; font-kerning: none; text-rendering: optimizeSpeed; }
+  #tOnce { top: 190px; font-family: 'Caveat', cursive; font-weight: 700; font-size: 104px; color: #FFF6E8; text-shadow: 0 4px 18px rgba(60,30,20,.55); }
+  #tBox { top: 200px; font-family: 'Lora', serif; font-weight: 700; font-size: 86px; color: #4A3426; }
+  #tBoxSub { top: 320px; font-family: 'Caveat', cursive; font-weight: 700; font-size: 50px; color: #A63A32; }
+  #tCard { top: 700px; left: 575px; width: 390px; text-align: center; font-family: 'Caveat', cursive; font-weight: 700; font-size: 78px; line-height: 1.12; color: #8E2E28; }
+  #tFinal { top: 180px; font-family: 'Lora', serif; font-weight: 700; font-size: 74px; line-height: 1.2; color: #FFF6E8; text-shadow: 0 4px 18px rgba(60,30,20,.5); }
+  #tOutro { top: 950px; font-family: 'Lora', serif; font-weight: 700; font-size: 66px; color: #4A3426; }
+</style>
+</head>
+<body>
+<div id="wrap">
+<svg id="stage" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E9C9B0"/><stop offset="1" stop-color="#D9A98A"/>
+    </linearGradient>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1E2650"/><stop offset="1" stop-color="#4A5A92"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B98B65"/><stop offset="1" stop-color="#9C7050"/>
+    </linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#FFE2A6" stop-opacity="0.95"/><stop offset="1" stop-color="#FFE2A6" stop-opacity="0"/></radialGradient>
+    <radialGradient id="pinkGlow"><stop offset="0" stop-color="#FFD0D6" stop-opacity="0.9"/><stop offset="1" stop-color="#FFD0D6" stop-opacity="0"/></radialGradient>
+    <radialGradient id="shadow"><stop offset="0" stop-color="#4A2E22" stop-opacity="0.3"/><stop offset="1" stop-color="#4A2E22" stop-opacity="0"/></radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="0.6" stop-color="#2A1610" stop-opacity="0"/><stop offset="1" stop-color="#2A1610" stop-opacity="0.45"/>
+    </radialGradient>
+    <linearGradient id="phoneScreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3B3F7A"/><stop offset="1" stop-color="#C98BA0"/>
+    </linearGradient>
+    <pattern id="plaid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <rect width="60" height="60" fill="#C2473D"/>
+      <rect width="60" height="16" y="22" fill="#F4E6D6" opacity="0.55"/>
+      <rect width="16" height="60" x="22" fill="#F4E6D6" opacity="0.55"/>
+      <rect width="60" height="4" y="50" fill="#8E2E28" opacity="0.6"/>
+    </pattern>
+    <pattern id="knitCream" width="26" height="22" patternUnits="userSpaceOnUse">
+      <rect width="26" height="22" fill="#FBF6EE"/>
+      <path d="M3 2 Q7 15 13 20 M23 2 Q19 15 13 20" stroke="#E3D5C1" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    </pattern>
+    <pattern id="knitLatte" width="26" height="22" patternUnits="userSpaceOnUse">
+      <rect width="26" height="22" fill="#E9D8C1"/>
+      <path d="M3 2 Q7 15 13 20 M23 2 Q19 15 13 20" stroke="#D2BB9E" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    </pattern>
+    <pattern id="ribCream" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#F3EADD"/><path d="M8 0 V16" stroke="#DCCBB4" stroke-width="5"/>
+    </pattern>
+    <pattern id="ribLatte" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#E0CCB1"/><path d="M8 0 V16" stroke="#C9B091" stroke-width="5"/>
+    </pattern>
+    <linearGradient id="windowGlass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55"/><stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0.3"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.05"/>
+    </linearGradient>
+    <clipPath id="winClip"><rect x="620" y="340" width="360" height="520" rx="10"/></clipPath>
+    <clipPath id="doorClip"><rect x="400" y="640" width="420" height="920"/></clipPath>
+    <!-- ===== items (same as video 1) ===== -->
+    <g id="hatBody">
+      <path d="M-118,70 C-122,-50 -70,-118 0,-118 C70,-118 122,-50 118,70 Z" fill="url(#knitCream)" stroke="#D8C8B2" stroke-width="3"/>
+      <rect x="-136" y="40" width="272" height="80" rx="20" fill="url(#ribCream)" stroke="#D8C8B2" stroke-width="3"/>
+      <circle cx="0" cy="-140" r="48" fill="#FFFDF8" stroke="#E2D4C0" stroke-width="6" stroke-dasharray="3 7" stroke-linecap="round"/>
+      <circle cx="-12" cy="-152" r="14" fill="#FFFFFF" opacity="0.8"/>
+    </g>
+    <g id="scarf">
+      <path d="M-95,-120 C-140,-40 -40,10 -70,110 L-10,120 C10,20 -80,-40 -35,-128 Z" fill="url(#knitLatte)" stroke="#C9B091" stroke-width="3"/>
+      <path d="M95,-120 C140,-40 40,10 70,110 L10,120 C-10,20 80,-40 35,-128 Z" fill="url(#knitLatte)" stroke="#C9B091" stroke-width="3"/>
+      <path d="M-100,-128 Q0,-160 100,-128 L92,-82 Q0,-112 -92,-82 Z" fill="url(#knitLatte)" stroke="#C9B091" stroke-width="3"/>
+      <rect x="-82" y="72" width="64" height="14" fill="#A63A32" opacity="0.85" transform="rotate(8 -50 80)"/>
+      <rect x="18" y="72" width="64" height="14" fill="#A63A32" opacity="0.85" transform="rotate(-8 50 80)"/>
+      <g stroke="#C9B091" stroke-width="5" stroke-linecap="round">
+        <path d="M-66,118 v32 M-52,120 v34 M-38,121 v30 M-24,122 v33 M-12,122 v28"/>
+        <path d="M66,118 v32 M52,120 v34 M38,121 v30 M24,122 v33 M12,122 v28"/>
+      </g>
+    </g>
+    <g id="glove">
+      <rect x="-58" y="58" width="116" height="62" rx="14" fill="url(#ribCream)" stroke="#D8C8B2" stroke-width="3"/>
+      <rect x="-24" y="-150" width="28" height="104" rx="14" fill="url(#knitCream)" stroke="#D8C8B2" stroke-width="3"/>
+      <rect x="6" y="-140" width="28" height="96" rx="14" fill="url(#knitCream)" stroke="#D8C8B2" stroke-width="3"/>
+      <rect x="-54" y="-136" width="28" height="92" rx="14" fill="url(#knitCream)" stroke="#D8C8B2" stroke-width="3"/>
+      <rect x="34" y="-116" width="26" height="76" rx="13" fill="url(#knitCream)" stroke="#D8C8B2" stroke-width="3"/>
+      <rect x="-58" y="-60" width="118" height="126" rx="34" fill="url(#knitCream)" stroke="#D8C8B2" stroke-width="3"/>
+      <rect x="-104" y="-40" width="30" height="88" rx="15" fill="url(#knitCream)" stroke="#D8C8B2" stroke-width="3" transform="rotate(-38 -60 20)"/>
+    </g>
+    <g id="gloves">
+      <use href="#glove" transform="translate(-62 10) rotate(-12) scale(0.95)"/>
+      <use href="#glove" transform="translate(62 10) rotate(12) scale(-0.95 0.95)"/>
+    </g>
+    <g id="sock">
+      <path d="M-46,-120 L46,-120 L46,30 C46,62 66,74 100,76 C142,80 150,140 104,146 L-8,146 C-56,146 -52,96 -46,56 Z" fill="url(#knitLatte)" stroke="#C9B091" stroke-width="3"/>
+      <rect x="-52" y="-150" width="104" height="54" rx="12" fill="url(#ribLatte)" stroke="#C9B091" stroke-width="3"/>
+    </g>
+    <g id="socks">
+      <use href="#sock" transform="translate(-50 0) rotate(-8) scale(0.85)"/>
+      <use href="#sock" transform="translate(40 18) rotate(6) scale(0.85)"/>
+    </g>
+    <g id="card">
+      <g transform="rotate(-6)">
+        <rect x="-110" y="-140" width="220" height="290" rx="10" fill="#FFFDF9" stroke="#E2D6C6" stroke-width="3"/>
+        <rect x="-110" y="-140" width="220" height="16" fill="#A63A32"/>
+        <path d="M0,-28 C-30,-62 -72,-30 -40,6 L0,40 L40,6 C72,-30 30,-62 0,-28 Z" fill="#A63A32"/>
+        <text x="0" y="98" text-anchor="middle" class="hand" font-size="46" fill="#5A3E2B">С любовью</text>
+      </g>
+    </g>
+    <g id="mitten">
+      <rect x="-30" y="-50" width="60" height="20" rx="8" fill="url(#ribCream)" stroke="#D8C8B2" stroke-width="3"/>
+      <ellipse cx="27" cy="-6" rx="13" ry="21" fill="url(#knitCream)" stroke="#D8C8B2" stroke-width="3" transform="rotate(-20 27 -6)"/>
+      <rect x="-30" y="-34" width="60" height="76" rx="28" fill="url(#knitCream)" stroke="#D8C8B2" stroke-width="3"/>
+    </g>
+    <path id="heart" d="M0,-12 C-14,-30 -40,-14 -22,6 L0,26 L22,6 C40,-14 14,-30 0,-12 Z"/>
+    <g id="logoIcon" fill="none" stroke="#5A3E2B" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="-62" y="-20" width="124" height="86" rx="4"/>
+      <rect x="-72" y="-46" width="144" height="28" rx="4"/>
+      <path d="M0,-46 V66"/>
+      <path d="M0,-46 C-22,-86 -62,-78 -48,-56 C-40,-46 -16,-46 0,-46 Z"/>
+      <path d="M0,-46 C22,-86 62,-78 48,-56 C40,-46 16,-46 0,-46 Z"/>
+      <path d="M-40,10 L40,10" stroke-width="5" opacity="0.6"/>
+      <path d="M-40,34 L40,34" stroke-width="5" opacity="0.6"/>
+    </g>
+  
+    <!-- white scarf (the one from the box) -->
+    <g id="scarfW">
+      <path d="M-95,-120 C-140,-40 -40,10 -70,110 L-10,120 C10,20 -80,-40 -35,-128 Z" fill="url(#knitCream)" stroke="#D8C8B2" stroke-width="3"/>
+      <path d="M95,-120 C140,-40 40,10 70,110 L10,120 C-10,20 80,-40 35,-128 Z" fill="url(#knitCream)" stroke="#D8C8B2" stroke-width="3"/>
+      <path d="M-100,-128 Q0,-160 100,-128 L92,-82 Q0,-112 -92,-82 Z" fill="url(#knitCream)" stroke="#D8C8B2" stroke-width="3"/>
+      <g stroke="#DCCDB8" stroke-width="5" stroke-linecap="round">
+        <path d="M-66,118 v32 M-52,120 v34 M-38,121 v30 M-24,122 v33 M-12,122 v28"/>
+        <path d="M66,118 v32 M52,120 v34 M38,121 v30 M24,122 v33 M12,122 v28"/>
+      </g>
+    </g>
+    <g id="giftBox">
+      <rect x="-300" y="-180" width="600" height="370" rx="16" fill="#FFFDF9" stroke="#E2D6C6" stroke-width="4"/>
+      <rect x="-224" y="-112" width="448" height="230" rx="12" fill="url(#knitCream)" stroke="#E2D6C6" stroke-width="4"/>
+      <path d="M-224,30 C-120,-20 -40,60 60,10 C140,-30 200,20 224,0 L224,118 L-224,118 Z" fill="url(#knitLatte)" opacity="0.9"/>
+      <rect x="-224" y="-112" width="448" height="230" rx="12" fill="url(#windowGlass)"/>
+      <rect x="-26" y="-156" width="52" height="346" fill="#A63A32" opacity="0.92"/>
+      <rect x="-316" y="-232" width="632" height="76" rx="14" fill="#FFFDF9" stroke="#E2D6C6" stroke-width="4"/>
+      <rect x="-26" y="-232" width="52" height="76" fill="#A63A32"/>
+      <g transform="translate(0 -236)">
+        <path d="M0,0 C-40,-80 -150,-70 -120,-16 C-100,16 -40,8 0,0 Z" fill="#B8463C" stroke="#8E2E28" stroke-width="4"/>
+        <path d="M0,0 C40,-80 150,-70 120,-16 C100,16 40,8 0,0 Z" fill="#B8463C" stroke="#8E2E28" stroke-width="4"/>
+        <circle cx="0" cy="0" r="22" fill="#A63A32" stroke="#8E2E28" stroke-width="4"/>
+      </g>
+      <circle cx="232" cy="150" r="42" fill="#F4ECE0" stroke="#5A3E2B" stroke-width="3"/>
+      <text x="232" y="146" text-anchor="middle" class="serif" font-size="17" font-weight="700" fill="#5A3E2B">My Warm</text>
+      <text x="232" y="166" text-anchor="middle" class="serif" font-size="17" font-weight="700" fill="#5A3E2B">Box</text>
+    </g>
+    <path id="star4" d="M0,-30 Q4,-4 30,0 Q4,4 0,30 Q-4,4 -30,0 Q-4,-4 0,-30 Z"/>
+    <path id="pin" d="M0,26 C-16,6 -22,-2 -22,-10 A22,22 0 1 1 22,-10 C22,-2 16,6 0,26 Z M0,-18 a8,8 0 1 0 0.01,0 Z" fill-rule="evenodd"/>
+  </defs>
+
+  <!-- ================= SCENE A: cozy room ================= -->
+  <g id="sRoom">
+    <rect width="1080" height="1920" fill="url(#wall)"/>
+    <g opacity="0.18" fill="#FFF4E6" id="wallDots"></g>
+    <!-- window -->
+    <rect x="600" y="320" width="400" height="560" rx="18" fill="#F7EBDD"/>
+    <rect x="620" y="340" width="360" height="520" rx="10" fill="url(#night)"/>
+    <g clip-path="url(#winClip)">
+      <circle cx="900" cy="440" r="52" fill="#FFF3C9"/><circle cx="880" cy="430" r="52" fill="url(#night)" opacity="0"/>
+      <circle cx="900" cy="440" r="120" fill="url(#glow)" opacity="0.35"/>
+      <g id="winStars" fill="#FFF3C9"></g>
+      <path d="M620,800 Q700,760 780,790 T980,780 V860 H620 Z" fill="#E8EEF8"/>
+      <g id="winSnow" fill="#FFFFFF"></g>
+    </g>
+    <path d="M800,340 V860 M620,600 H980" stroke="#F7EBDD" stroke-width="14"/>
+    <path d="M580,300 Q600,620 640,900 L560,900 Q540,600 560,300 Z" fill="#D98A8F"/>
+    <path d="M1020,300 Q1000,620 960,900 L1040,900 Q1060,600 1040,300 Z" fill="#D98A8F"/>
+    <rect x="550" y="292" width="500" height="22" rx="11" fill="#8A5A3E"/>
+    <!-- garland -->
+    <path d="M-20,170 Q270,290 540,170 Q810,290 1100,170" stroke="#2F5D47" stroke-width="8" fill="none"/>
+    <g id="bulbs"></g>
+    <!-- floor + rug -->
+    <rect y="1500" width="1080" height="420" fill="url(#floor)"/>
+    <ellipse cx="460" cy="1640" rx="430" ry="120" fill="#E8C3B0"/>
+    <ellipse cx="460" cy="1640" rx="380" ry="96" fill="none" stroke="#C98B84" stroke-width="10" stroke-dasharray="20 14"/>
+    <!-- little tree -->
+    <g transform="translate(120 0)">
+      <rect x="-18" y="1420" width="36" height="80" fill="#6B4A35"/>
+      <path d="M0,1100 L110,1430 L-110,1430 Z" fill="#2F5D47"/><path d="M0,1020 L85,1250 L-85,1250 Z" fill="#3B7258"/>
+      <path id="treeStar" d="M0,-30 L9,-9 L30,-9 L13,4 L20,26 L0,13 L-20,26 L-13,4 L-30,-9 L-9,-9 Z" fill="#F2C14E" transform="translate(0 1015)"/>
+      <circle cx="-30" cy="1300" r="12" fill="#C2473D"/><circle cx="40" cy="1360" r="12" fill="#F2C14E"/><circle cx="10" cy="1180" r="10" fill="#F4E6D6"/>
+    </g>
+    <!-- lamp glow -->
+    <circle id="lampGlow" cx="790" cy="1250" r="300" fill="url(#glow)" opacity="0.6"/>
+    <!-- armchair -->
+    <ellipse cx="430" cy="1580" rx="290" ry="34" fill="url(#shadow)"/>
+    <rect x="200" y="960" width="460" height="560" rx="130" fill="#B86A5C"/>
+    <rect x="170" y="1230" width="120" height="330" rx="60" fill="#C97C6A"/>
+    <rect x="570" y="1230" width="120" height="330" rx="60" fill="#C97C6A"/>
+    <!-- girl sitting -->
+    <g id="girlSit">
+      <g id="gsBackHair"></g>
+      <rect x="320" y="1080" width="220" height="330" rx="100" fill="#B9A3D6"/>
+      <path d="M380,1090 Q430,1130 480,1090" stroke="#A48DC4" stroke-width="10" fill="none"/>
+      <g id="gsHead" transform="translate(430 960)"></g>
+      <!-- mug + hands -->
+      <g id="mug">
+        <rect x="440" y="1200" width="70" height="80" rx="12" fill="#FBF6EE" stroke="#D8C8B2" stroke-width="3"/>
+        <path d="M510,1215 a22,22 0 0 1 0,44" stroke="#FBF6EE" stroke-width="10" fill="none"/>
+        <path d="M460,1232 C452,1222 468,1214 475,1226 C482,1214 498,1222 490,1232 L475,1246 Z" fill="#C2473D"/>
+        <circle cx="440" cy="1262" r="24" fill="#F6D9C4"/><circle cx="510" cy="1262" r="24" fill="#F6D9C4"/>
+        <g id="steam" stroke="#FFFFFF" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.8">
+          <path d="M460,1190 q-12,-30 0,-60 q12,-30 0,-60"/><path d="M488,1190 q12,-30 0,-60 q-12,-30 0,-60"/>
+        </g>
+      </g>
+      <rect x="240" y="1330" width="380" height="230" rx="60" fill="url(#plaid)"/>
+      <path d="M240,1540 h380" stroke="#F4E6D6" stroke-width="10" stroke-dasharray="4 12" stroke-linecap="round"/>
+    </g>
+    <!-- side table + phone -->
+    <rect x="745" y="1420" width="30" height="170" fill="#8A5A3E"/>
+    <ellipse cx="760" cy="1420" rx="110" ry="26" fill="#A66E4B"/>
+    <path d="M820,1280 L880,1280 L900,1360 L800,1360 Z" fill="#F4D58E"/><rect x="845" y="1360" width="10" height="56" fill="#6B4A35"/>
+    <g id="phoneSmall" transform="translate(735 1405)">
+      <g id="phoneWiggle">
+        <rect x="-40" y="-16" width="80" height="32" rx="8" fill="#2A2733"/>
+        <rect x="-34" y="-11" width="68" height="22" rx="5" fill="#7C83C9" id="phoneSmallScreen"/>
+      </g>
+    </g>
+    <g id="bzz" stroke="#5A3E2B" stroke-width="6" stroke-linecap="round" fill="none" opacity="0">
+      <path d="M680,1350 l-18,-22 M735,1340 v-30 M790,1350 l18,-22"/>
+    </g>
+    <rect width="1080" height="1920" fill="url(#vignette)"/>
+  </g>
+
+  <!-- ================= SCENE B: phone close-up ================= -->
+  <g id="sPhone" opacity="0">
+    <rect width="1080" height="1920" fill="#2A1C22" opacity="0.72"/>
+    <circle cx="540" cy="960" r="620" fill="url(#pinkGlow)" opacity="0.35"/>
+    <g id="phoneBig">
+      <rect x="270" y="470" width="540" height="1000" rx="70" fill="#1F1C26"/>
+      <rect x="290" y="490" width="500" height="960" rx="54" fill="url(#phoneScreen)"/>
+      <rect x="470" y="508" width="140" height="28" rx="14" fill="#1F1C26"/>
+      <text x="540" y="660" text-anchor="middle" class="serif" font-size="96" font-weight="700" fill="#FFFFFF" opacity="0.92">19:30</text>
+      <text x="540" y="712" text-anchor="middle" class="serif" font-size="30" fill="#FFFFFF" opacity="0.8">вторник, 1 декабря</text>
+      <g id="notif">
+        <rect x="310" y="760" width="460" height="190" rx="30" fill="#FFFDF9" opacity="0.96"/>
+        <circle cx="365" cy="815" r="32" fill="#F4ECE0" stroke="#5A3E2B" stroke-width="3"/>
+        <use href="#logoIcon" transform="translate(365 818) scale(0.3)"/>
+        <text x="412" y="812" class="serif" font-size="28" font-weight="700" fill="#2E2420">My Warm Box</text>
+        <text x="740" y="812" text-anchor="end" class="serif" font-size="22" fill="#8A7A6C">сейчас</text>
+        <text x="335" y="878" class="serif" font-size="30" fill="#2E2420">У вас посылка</text>
+        <text x="335" y="918" class="serif" font-size="30" fill="#2E2420">от вашего любимого</text>
+        <path d="M700,890 C686,872 662,886 678,904 L700,924 L722,904 C738,886 714,872 700,890 Z" fill="#C2473D"/>
+      </g>
+      <g id="envGroup" transform="translate(540 1180)">
+        <path id="env" d="M-110,-70 L110,-70 L110,70 L-110,70 Z" fill="#FFF6E8" stroke="#C2473D" stroke-width="6" stroke-linejoin="round"/>
+        <path id="envFlap" d="M-110,-70 L0,10 L110,-70" fill="none" stroke="#C2473D" stroke-width="6" stroke-linejoin="round"/>
+        <path id="heartShape" d="M0,-40 C-30,-110 -150,-80 -110,10 C-90,50 -40,80 0,110 C40,80 90,50 110,10 C150,-80 30,-110 0,-40 Z" fill="none" stroke="none"/>
+      </g>
+    </g>
+    <g id="phoneSparks" fill="#FFF3C9"></g>
+  </g>
+
+  <!-- ================= SCENE C: courier at the door ================= -->
+  <g id="sDoor" opacity="0">
+    <rect width="1080" height="1920" fill="url(#wall)"/>
+    <rect y="1500" width="1080" height="420" fill="url(#floor)"/>
+    <!-- outside (seen through the door frame) -->
+    <g clip-path="url(#doorClip)">
+      <rect x="400" y="640" width="420" height="920" fill="url(#night)"/>
+      <circle cx="610" cy="700" r="260" fill="url(#glow)" opacity="0.55"/>
+      <rect x="400" y="1450" width="420" height="110" fill="#E8EEF8"/>
+      <g id="courier" transform="translate(610 1180)">
+        <rect x="-150" y="0" width="300" height="420" rx="90" fill="#C2473D"/>
+        <path d="M-10,10 L-10,300" stroke="#8E2E28" stroke-width="6"/>
+        <rect x="40" y="70" width="80" height="30" rx="8" fill="#FFF6E8"/>
+        <rect x="-26" y="-50" width="52" height="60" fill="#E8C3A9"/>
+        <circle cx="0" cy="-130" r="96" fill="#F2D3BC"/>
+        <path d="M-100,-150 C-100,-250 100,-250 100,-150 Z" fill="#C2473D"/>
+        <path d="M-10,-160 L150,-150 Q150,-130 120,-128 L-10,-136 Z" fill="#A63A32"/>
+        <g fill="#2E2420"><ellipse cx="-34" cy="-122" rx="9" ry="12"/><ellipse cx="34" cy="-122" rx="9" ry="12"/></g>
+        <circle cx="-62" cy="-88" r="16" fill="#F0A2A0" opacity="0.7"/><circle cx="62" cy="-88" r="16" fill="#F0A2A0" opacity="0.7"/>
+        <path d="M-28,-70 Q0,-44 28,-70" stroke="#5A3E2B" stroke-width="7" fill="none" stroke-linecap="round"/>
+      </g>
+      <g id="doorSnow" fill="#FFFFFF"></g>
+    </g>
+    <!-- door frame + door panel -->
+    <rect x="380" y="620" width="460" height="950" rx="10" fill="none" stroke="#F3E2CF" stroke-width="40"/>
+    <g id="doorPanel">
+      <rect x="400" y="640" width="420" height="920" fill="#9A6A4A"/>
+      <rect x="440" y="690" width="150" height="360" rx="10" fill="#8A5A3E"/><rect x="630" y="690" width="150" height="360" rx="10" fill="#8A5A3E"/>
+      <rect x="440" y="1100" width="150" height="400" rx="10" fill="#8A5A3E"/><rect x="630" y="1100" width="150" height="400" rx="10" fill="#8A5A3E"/>
+      <circle cx="780" cy="1120" r="14" fill="#E9C46A"/>
+      <circle cx="610" cy="870" r="90" fill="none" stroke="#2F5D47" stroke-width="34"/>
+      <circle cx="610" cy="870" r="90" fill="none" stroke="#3B7258" stroke-width="14" stroke-dasharray="10 22"/>
+      <path d="M610,950 l-40,40 l25,4 l15,-30 l15,30 l25,-4 Z" fill="#C2473D"/>
+      <circle cx="560" cy="820" r="9" fill="#C2473D"/><circle cx="670" cy="840" r="9" fill="#F2C14E"/><circle cx="590" cy="930" r="9" fill="#F2C14E"/>
+    </g>
+    <!-- girl standing -->
+    <g id="girlStand">
+      <g id="stBackHair"></g>
+      <rect x="-46" y="230" width="34" height="240" rx="16" fill="#6E6A8E"/><rect x="12" y="230" width="34" height="240" rx="16" fill="#6E6A8E"/>
+      <ellipse cx="-30" cy="472" rx="40" ry="18" fill="#F4E6D6"/><ellipse cx="30" cy="472" rx="40" ry="18" fill="#F4E6D6"/>
+      <rect x="-100" y="0" width="200" height="290" rx="90" fill="#B9A3D6"/>
+      <g id="stHead" transform="translate(0 -110)"></g>
+    </g>
+    <!-- box handoff -->
+    <path id="trail" d="M600,1290 C560,1080 380,1060 300,1230" stroke="#F2C14E" stroke-width="10" stroke-linecap="round" fill="none" stroke-dasharray="2 22"/>
+    <g id="handBox"><use href="#giftBox" transform="scale(0.36)"/></g>
+    <g id="doorBubble">
+      <path d="M680,500 h300 a30,30 0 0 1 30,30 v80 a30,30 0 0 1 -30,30 h-210 l-50,46 l8,-46 h-48 a30,30 0 0 1 -30,-30 v-80 a30,30 0 0 1 30,-30 z" fill="#FFFDF9" stroke="#4A3426" stroke-width="4"/>
+      <text x="830" y="590" text-anchor="middle" class="hand" font-size="64" font-weight="700" fill="#4A3426">Вам посылка!</text>
+    </g>
+    <g id="doorHearts" fill="#C2473D"></g>
+    <g id="trailSparks" fill="#FFF3C9"></g>
+    <rect width="1080" height="1920" fill="url(#vignette)"/>
+  </g>
+
+  <!-- ================= SCENE D: unboxing ================= -->
+  <g id="sOpen" opacity="0">
+    <rect width="1080" height="1920" fill="#F6E7D8"/>
+    <circle cx="540" cy="1100" r="700" fill="url(#glow)" opacity="0.5"/>
+    <g id="openBokeh"></g>
+    <ellipse cx="540" cy="1560" rx="420" ry="60" fill="url(#shadow)"/>
+    <g id="bigBox" transform="translate(540 1380) scale(0.82)">
+      <rect x="-300" y="-180" width="600" height="370" rx="16" fill="#FFFDF9" stroke="#E2D6C6" stroke-width="4"/>
+      <rect x="-224" y="-112" width="448" height="230" rx="12" fill="url(#knitCream)" stroke="#E2D6C6" stroke-width="4"/>
+      <path d="M-224,30 C-120,-20 -40,60 60,10 C140,-30 200,20 224,0 L224,118 L-224,118 Z" fill="url(#knitLatte)" opacity="0.9"/>
+      <rect x="-224" y="-112" width="448" height="230" rx="12" fill="url(#windowGlass)"/>
+      <circle cx="232" cy="150" r="42" fill="#F4ECE0" stroke="#5A3E2B" stroke-width="3"/>
+      <text x="232" y="146" text-anchor="middle" class="serif" font-size="17" font-weight="700" fill="#5A3E2B">My Warm</text>
+      <text x="232" y="166" text-anchor="middle" class="serif" font-size="17" font-weight="700" fill="#5A3E2B">Box</text>
+      <path id="ribbonV" d="M0,-156 V190" stroke="#A63A32" stroke-width="52"/>
+      <g id="bigLid">
+        <rect x="-316" y="-232" width="632" height="76" rx="14" fill="#FFFDF9" stroke="#E2D6C6" stroke-width="4"/>
+        <path id="ribbonL" d="M0,-232 V-156" stroke="#A63A32" stroke-width="52"/>
+        <g id="bigBow" transform="translate(0 -236)">
+          <path d="M0,0 C-40,-80 -150,-70 -120,-16 C-100,16 -40,8 0,0 Z" fill="#B8463C" stroke="#8E2E28" stroke-width="4"/>
+          <path d="M0,0 C40,-80 150,-70 120,-16 C100,16 40,8 0,0 Z" fill="#B8463C" stroke="#8E2E28" stroke-width="4"/>
+          <circle cx="0" cy="0" r="22" fill="#A63A32" stroke="#8E2E28" stroke-width="4"/>
+        </g>
+      </g>
+    </g>
+    <g id="openItems">
+      <use id="oiHat" href="#hatBody"/><use id="oiScarf" href="#scarfW"/><use id="oiGloves" href="#gloves"/>
+      <use id="oiSocks" href="#socks"/><use id="oiCard" href="#card"/>
+    </g>
+    <g id="openSparks" fill="#F2C14E"></g>
+  </g>
+
+  <!-- ================= SCENE E: the card ================= -->
+  <g id="sCard" opacity="0">
+    <rect width="1080" height="1920" fill="#E9C9B0"/>
+    <circle cx="540" cy="940" r="720" fill="url(#pinkGlow)" opacity="0.6"/>
+    <g id="cardBokeh"></g>
+    <g id="cardOpen">
+      <ellipse cx="540" cy="1380" rx="480" ry="50" fill="url(#shadow)"/>
+      <g id="cardLeft">
+        <rect x="90" y="560" width="450" height="760" rx="18" fill="#FFFDF9" stroke="#E2D6C6" stroke-width="4"/>
+        <rect x="90" y="560" width="450" height="22" fill="#C2473D"/>
+        <path id="farPath" d="M200,860 C260,700 420,1180 440,1080" stroke="#C9B09A" stroke-width="7" stroke-dasharray="3 16" stroke-linecap="round" fill="none"/>
+        <path id="h1" d="M200,840 C185,815 150,830 170,860 L200,890 L230,860 C250,830 215,815 200,840 Z" fill="none" stroke="#C2473D" stroke-width="7" stroke-linejoin="round"/>
+        <path id="h2" d="M440,1060 C425,1035 390,1050 410,1080 L440,1110 L470,1080 C490,1050 455,1035 440,1060 Z" fill="none" stroke="#C2473D" stroke-width="7" stroke-linejoin="round"/>
+        <text x="315" y="1250" text-anchor="middle" class="hand" font-size="46" font-weight="700" fill="#A6907C">далеко · близко</text>
+      </g>
+      <g id="cardRight">
+        <rect x="540" y="560" width="450" height="760" rx="18" fill="#FFFDF9" stroke="#E2D6C6" stroke-width="4"/>
+        <rect x="540" y="560" width="450" height="22" fill="#C2473D"/>
+        <path id="cardHeart" d="M765,1150 C735,1100 660,1125 695,1185 L765,1250 L835,1185 C870,1125 795,1100 765,1150 Z" fill="none" stroke="#C2473D" stroke-width="9" stroke-linejoin="round"/>
+      </g>
+      <path d="M540,560 V1320" stroke="#E2D6C6" stroke-width="4"/>
+    </g>
+  </g>
+
+  <!-- ================= SCENE F: she wears the scarf ================= -->
+  <g id="sHug" opacity="0">
+    <rect width="1080" height="1920" fill="url(#wall)"/>
+    <g id="hugBokeh"></g>
+    <circle id="hugGlow" cx="540" cy="1150" r="700" fill="url(#glow)" opacity="0.3"/>
+    <g id="girlHug" transform="translate(540 1180) scale(1.45)">
+      <g id="hgBackHair"></g>
+      <rect x="-170" y="60" width="340" height="560" rx="130" fill="#B9A3D6"/>
+      <g id="hgHead" transform="translate(0 -80)"></g>
+      <g id="wornScarfW" opacity="0">
+        <rect x="30" y="20" width="70" height="230" rx="20" fill="url(#knitCream)" stroke="#D8C8B2" stroke-width="3" transform="rotate(-6 65 20)"/>
+        <g stroke="#DCCDB8" stroke-width="6" stroke-linecap="round" transform="rotate(-6 65 20)"><path d="M40,252 v30 M56,254 v34 M72,252 v30 M88,254 v32"/></g>
+        <rect x="-130" y="-10" width="260" height="84" rx="42" fill="url(#knitCream)" stroke="#D8C8B2" stroke-width="3"/>
+      </g>
+      <g id="hugCard" transform="translate(-10 250) rotate(-8)">
+        <rect x="-70" y="-90" width="140" height="180" rx="8" fill="#FFFDF9" stroke="#E2D6C6" stroke-width="3"/>
+        <rect x="-70" y="-90" width="140" height="10" fill="#C2473D"/>
+        <path d="M0,-12 C-14,-34 -46,-20 -30,6 L0,34 L30,6 C46,-20 14,-34 0,-12 Z" fill="#C2473D"/>
+      </g>
+      <circle cx="-60" cy="250" r="28" fill="#F6D9C4"/><circle cx="50" cy="270" r="28" fill="#F6D9C4"/>
+    </g>
+    <use id="flyScarf" href="#scarfW"/>
+    <g id="hugHearts" fill="#C2473D"></g>
+    <g id="hugSparks" fill="#FFF3C9"></g>
+    <rect width="1080" height="1920" fill="url(#vignette)"/>
+  </g>
+
+  <!-- ================= OUTRO ================= -->
+  <g id="sOutro" opacity="0">
+    <rect width="1080" height="1920" fill="#F4ECE2"/>
+    <g id="logo" transform="translate(540 600)">
+      <circle r="230" fill="#F7F0E6" stroke="#5A3E2B" stroke-width="5"/>
+      <use href="#logoIcon" transform="translate(0 -84) scale(0.85)"/>
+      <text x="0" y="64" text-anchor="middle" class="serif" font-size="82" font-weight="700" fill="#5A3E2B">My Warm</text>
+      <text x="0" y="148" text-anchor="middle" class="serif" font-size="82" font-weight="700" fill="#5A3E2B">Box</text>
+    </g>
+    <g id="pricePill">
+      <rect x="340" y="1090" width="400" height="104" rx="52" fill="#C2473D"/>
+      <text x="540" y="1162" text-anchor="middle" class="serif" font-size="60" font-weight="700" fill="#FFFDF9">1 699 с</text>
+    </g>
+    <g id="addr" class="serif" font-size="42" fill="#4A3426">
+      <text x="540" y="1270" text-anchor="middle" font-weight="700">Доставка по всему КР</text>
+      <use href="#pin" transform="translate(150 1340)" fill="#C2473D"/>
+      <text x="190" y="1352">Бишкек — ТЦ Caravan, 2 этаж, 87B</text>
+      <use href="#pin" transform="translate(150 1415)" fill="#C2473D"/>
+      <text x="190" y="1427">Ош — ТЦ Maxcom</text>
+    </g>
+    <g id="cta">
+      <rect x="190" y="1500" width="700" height="116" rx="58" fill="#A63A32"/>
+      <text x="540" y="1575" text-anchor="middle" class="serif" font-size="46" font-weight="700" fill="#FFFDF9">Заказ в Direct / WhatsApp</text>
+    </g>
+  </g>
+</svg>
+
+<!-- HTML text layer (SplitText needs HTML) -->
+<div id="tOnce" class="txt">Однажды зимним вечером…</div>
+<div id="tBox" class="txt">Тёплый бокс 5 в 1</div>
+<div id="tBoxSub" class="txt">шапка · шарф · перчатки · носки · открытка</div>
+<div id="tCard" class="txt">Даже когда я&nbsp;далеко — я&nbsp;рядом</div>
+<div id="tFinal" class="txt">Подари тепло<br>тому, кого любишь</div>
+<div id="tOutro" class="txt">Тёплый бокс 5 в 1</div>
+</div>
+
+<script>
+(() => {
+  window.__ready = false;
+  const DURATION = 29;
+  const NS = 'http://www.w3.org/2000/svg';
+  const $ = id => document.getElementById(id);
+  let seed = 12;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const mk = (tag, attrs, parent) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    parent.appendChild(e); return e;
+  };
+
+  // ---------- the girl's head, drawn 3 times with own ids ----------
+  const head = p => `
+    <circle cx="0" cy="0" r="100" fill="#F6D9C4"/>
+    <circle cx="-56" cy="34" r="19" fill="#F3A6A0" opacity="0.85"/><circle cx="56" cy="34" r="19" fill="#F3A6A0" opacity="0.85"/>
+    <g id="${p}Eyes" fill="#3A2A24">
+      <ellipse cx="-36" cy="8" rx="11" ry="15"/><ellipse cx="36" cy="8" rx="11" ry="15"/>
+      <circle cx="-32" cy="2" r="4" fill="#FFFFFF"/><circle cx="40" cy="2" r="4" fill="#FFFFFF"/>
+      <path d="M-50,-6 l-8,-6 M50,-6 l8,-6" stroke="#3A2A24" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g id="${p}Happy" stroke="#3A2A24" stroke-width="7" fill="none" stroke-linecap="round" opacity="0">
+      <path d="M-52,12 Q-36,-6 -20,12"/><path d="M20,12 Q36,-6 52,12"/>
+    </g>
+    <path id="${p}Smile" d="M-22,50 Q0,68 22,50" stroke="#B0444A" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <ellipse id="${p}O" cx="0" cy="54" rx="13" ry="16" fill="#8E3A3E" opacity="0"/>
+    <path d="M-106,0 C-112,-122 112,-122 106,0 C84,-62 34,-76 -6,-60 C-46,-78 -88,-58 -106,0 Z" fill="#7A4C36"/>
+    <path d="M-12,-90 q20,-14 40,-4" stroke="#9A6A50" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.7"/>`;
+  const backHair = (cx, cy, s) => `<path transform="translate(${cx} ${cy}) scale(${s})" d="M-114,-10 C-136,120 -124,250 -76,290 L76,290 C124,250 136,120 114,-10 Z" fill="#6B4330"/>`;
+  $('gsHead').innerHTML = head('gs');
+  $('gsBackHair').innerHTML = backHair(430, 960, 1);
+  $('stHead').innerHTML = head('st');
+  $('stBackHair').innerHTML = backHair(0, -110, 1);
+  $('hgHead').innerHTML = head('hg');
+  $('hgBackHair').innerHTML = backHair(0, -80, 1);
+
+  // ---------- decor ----------
+  for (let i = 0; i < 40; i++) mk('circle', { cx: rnd() * 1080, cy: 260 + rnd() * 1200, r: 2 + rnd() * 3 }, $('wallDots'));
+  const COLORS = ['#F5C04A', '#E0574A', '#8FCB9B', '#F3E9D2'];
+  const twinkles = [];
+  const qpt = (p0, p1, p2, u) => (1 - u) * (1 - u) * p0 + 2 * (1 - u) * u * p1 + u * u * p2;
+  for (let k = 0; k < 18; k++) {
+    const half = k < 9 ? 0 : 1, u = ((k % 9) + 0.5) / 9;
+    const x = qpt(half ? 540 : -20, half ? 810 : 270, half ? 1100 : 540, u), y = qpt(170, 290, 170, u);
+    twinkles.push({ el: mk('ellipse', { cx: x, cy: y + 18, rx: 11, ry: 16, fill: COLORS[k % 4] }, $('bulbs')), ph: k * 1.3, base: 0.55, amp: 0.45, sp: 3 });
+  }
+  for (let i = 0; i < 14; i++) twinkles.push({ el: mk('circle', { cx: 630 + rnd() * 340, cy: 360 + rnd() * 380, r: 2 + rnd() * 3 }, $('winStars')), ph: rnd() * 6, base: 0.5, amp: 0.5, sp: 4 });
+  const snowSets = [];
+  const makeSnow = (parent, n, x0, x1, y0, y1, rMax) => {
+    const set = [...Array(n)].map(() => ({ el: mk('circle', { r: (2 + rnd() * rMax).toFixed(1) }, parent), x: x0 + rnd() * (x1 - x0), y: rnd(), sp: 0.08 + rnd() * 0.12, ph: rnd() * 6 }));
+    snowSets.push({ set, y0, y1 });
+  };
+  makeSnow($('winSnow'), 30, 620, 980, 330, 870, 4);
+  makeSnow($('doorSnow'), 34, 400, 820, 630, 1570, 5);
+  const bokehs = [];
+  [['openBokeh', '#FFE2A6'], ['cardBokeh', '#FFFFFF'], ['hugBokeh', '#FFE2A6']].forEach(([id, c]) => {
+    for (let i = 0; i < 10; i++) bokehs.push({ el: mk('circle', { cx: rnd() * 1080, cy: 150 + rnd() * 1500, r: 30 + rnd() * 70, fill: c, opacity: 0.18 }, $(id)), ph: rnd() * 6 });
+  });
+
+  function ambient(t) {
+    twinkles.forEach(b => b.el.setAttribute('opacity', (b.base + b.amp * Math.sin(t * b.sp + b.ph)).toFixed(3)));
+    snowSets.forEach(({ set, y0, y1 }) => set.forEach(f => {
+      const y = y0 + (((f.y + f.sp * t) % 1) * (y1 - y0));
+      f.el.setAttribute('cx', (f.x + Math.sin(t + f.ph) * 14).toFixed(1));
+      f.el.setAttribute('cy', y.toFixed(1));
+    }));
+    bokehs.forEach(b => b.el.setAttribute('opacity', (0.12 + 0.1 * Math.sin(t * 1.3 + b.ph)).toFixed(3)));
+    const st = $('steam');
+    st.setAttribute('transform', `translate(0 ${(-((t * 30) % 30)).toFixed(1)})`);
+    st.setAttribute('opacity', (0.5 + 0.3 * Math.sin(t * 3)).toFixed(3));
+  }
+
+  // ---------- build GSAP master timeline once fonts are ready ----------
+  function build() {
+    gsap.registerPlugin(MorphSVGPlugin, DrawSVGPlugin, SplitText, MotionPathPlugin, CustomEase);
+    CustomEase.create('soft', 'M0,0 C0.2,0 0.1,1 1,1');
+    const ORIGINS = { '#doorPanel': '400 1100', '#doorBubble': '780 690', '#bigBow': '0 -236', '#bigLid': '0 -194',
+      '#cardLeft': '540 940', '#cardRight': '540 940', '#girlHug': '0 600', '#logo': '0 0', '#pricePill': '540 1142', '#cta': '540 1558' };
+    Object.entries(ORIGINS).forEach(([sel, o]) => gsap.set(sel, { svgOrigin: o }));
+    const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } });
+
+    const split = (sel, type) => SplitText.create(sel, { type: type || 'words,chars', aria: 'none' });
+    const sOnce = split('#tOnce'), sBox = split('#tBox'), sBoxSub = split('#tBoxSub', 'words'),
+          sCard = split('#tCard'), sFinal = split('#tFinal'), sOutro = split('#tOutro');
+    ['#tOnce', '#tBox', '#tBoxSub', '#tCard', '#tFinal', '#tOutro'].forEach(s => tl.set(s, { autoAlpha: 1 }, 0));
+    tl.set([sOnce.chars, sBox.chars, sBoxSub.words, sCard.chars, sFinal.chars, sOutro.chars], { opacity: 0 }, 0);
+
+    // sparkle helper: a burst of 4-point stars
+    const burst = (parentId, cx, cy, n, at, color) => {
+      for (let i = 0; i < n; i++) {
+        const u = mk('use', { href: '#star4', fill: color || '#FFF3C9' }, $(parentId));
+        const a = (i / n) * Math.PI * 2 + rnd() * 0.4, d = 120 + rnd() * 160;
+        tl.fromTo(u, { x: cx, y: cy, scale: 0, opacity: 1 },
+          { x: cx + Math.cos(a) * d, y: cy + Math.sin(a) * d, scale: 0.5 + rnd() * 0.7, rotation: 180, duration: 0.9, ease: 'power3.out' }, at);
+        tl.to(u, { opacity: 0, scale: 0, duration: 0.4, ease: 'power1.in' }, at + 0.7);
+      }
+    };
+    const hearts = (parentId, cx, cy, n, at, spread) => {
+      for (let i = 0; i < n; i++) {
+        const u = mk('use', { href: '#heart' }, $(parentId));
+        const x = cx + (rnd() - 0.5) * (spread || 500);
+        tl.fromTo(u, { x, y: cy, scale: 0, opacity: 1 },
+          { y: cy - 300 - rnd() * 200, x: x + (rnd() - 0.5) * 120, scale: 1 + rnd() * 1.2, duration: 1.8, ease: 'sine.out' }, at + i * 0.15);
+        tl.to(u, { opacity: 0, duration: 0.5 }, at + i * 0.15 + 1.3);
+      }
+    };
+
+    // ===== A: cozy room 0–4.4 =====
+    tl.to(sOnce.chars, { opacity: 1, y: 0, startAt: { y: 40, rotation: -8 }, rotation: 0, stagger: 0.035, duration: 0.5, ease: 'back.out(2)' }, 0.3);
+    tl.to('#tOnce', { autoAlpha: 0, y: -30, duration: 0.4 }, 3.3);
+    [1.6, 3.4].forEach(b => tl.to('#gsEyes', { scaleY: 0.1, transformOrigin: '50% 50%', duration: 0.08, yoyo: true, repeat: 1 }, b));
+    tl.to('#phoneWiggle', { rotation: 8, transformOrigin: '50% 50%', duration: 0.06, yoyo: true, repeat: 11, ease: 'none' }, 2.9);
+    tl.to('#bzz', { opacity: 1, duration: 0.1, yoyo: true, repeat: 5 }, 2.9);
+    tl.to('#phoneSmallScreen', { attr: { fill: '#F7E6A8' }, duration: 0.2 }, 2.9);
+    tl.to('#gsEyes', { x: 14, duration: 0.3 }, 3.0);
+    tl.to('#gsSmile', { opacity: 0, duration: 0.1 }, 3.2);
+    tl.to('#gsO', { opacity: 1, duration: 0.1 }, 3.2);
+
+    // ===== B: phone 4.0–8.1 =====
+    tl.fromTo('#sPhone', { opacity: 0 }, { opacity: 1, duration: 0.4 }, 4.0);
+    tl.fromTo('#phoneBig', { scale: 0.18, x: 230, y: 520, transformOrigin: '50% 50%' }, { scale: 1, x: 0, y: 0, duration: 0.7, ease: 'back.out(1.4)' }, 4.0);
+    tl.fromTo('#notif', { y: -260, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: 'back.out(1.6)' }, 4.8);
+    tl.fromTo('#envGroup', { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.5, ease: 'back.out(2)' }, 5.5);
+    tl.to('#envFlap', { opacity: 0, duration: 0.25 }, 6.2);
+    tl.to('#env', { morphSVG: { shape: '#heartShape', type: 'rotational' }, attr: { fill: '#C2473D' }, duration: 0.8, ease: 'power2.inOut' }, 6.2);
+    tl.to('#envGroup', { scale: 1.18, duration: 0.18, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 7.0);
+    burst('phoneSparks', 540, 1180, 12, 6.9);
+    tl.to('#sPhone', { opacity: 0, duration: 0.35 }, 7.8);
+
+    // ===== C: door 7.9–12.6 =====
+    tl.fromTo('#sDoor', { opacity: 0 }, { opacity: 1, duration: 0.4 }, 7.9);
+    tl.set('#girlStand', { x: -180, y: 1010 }, 0);
+    tl.to('#girlStand', { x: 230, duration: 0.9, ease: 'power1.out' }, 8.1);
+    tl.to('#girlStand', { y: 990, duration: 0.15, yoyo: true, repeat: 5, ease: 'sine.inOut' }, 8.1);
+    tl.fromTo('#doorPanel', { scaleX: 1 }, { scaleX: 0.08, duration: 0.6, ease: 'power2.inOut' }, 9.0);
+    tl.fromTo('#doorBubble', { scale: 0 }, { scale: 1, duration: 0.4, ease: 'back.out(2)' }, 9.5);
+    tl.to('#doorBubble', { opacity: 0, duration: 0.3 }, 11.0);
+    tl.set('#handBox', { x: 600, y: 1290 }, 0);
+    tl.fromTo('#handBox', { opacity: 0 }, { opacity: 1, duration: 0.01 }, 9.05);
+    tl.fromTo('#trail', { drawSVG: '0%' }, { drawSVG: '100%', duration: 0.8, ease: 'power1.inOut' }, 10.1);
+    tl.to('#handBox', { motionPath: { path: '#trail', align: '#trail', alignOrigin: [0.5, 0.5] }, duration: 0.9, ease: 'power1.inOut' }, 10.2);
+    tl.to('#trail', { drawSVG: '100% 100%', duration: 0.5 }, 11.0);
+    burst('trailSparks', 300, 1230, 10, 11.05);
+    tl.to('#stEyes', { opacity: 0, duration: 0.05 }, 11.1);
+    tl.to('#stHappy', { opacity: 1, duration: 0.05 }, 11.1);
+    tl.to(['#girlStand', '#handBox'], { y: '-=60', duration: 0.22, yoyo: true, repeat: 3, ease: 'sine.out' }, 11.2);
+    hearts('doorHearts', 260, 900, 6, 11.2, 360);
+    tl.to('#doorPanel', { scaleX: 1, duration: 0.5, ease: 'power2.in' }, 11.9);
+    tl.to('#sDoor', { opacity: 0, duration: 0.4 }, 12.3);
+
+    // ===== D: unboxing 12.4–17.0 =====
+    tl.fromTo('#sOpen', { opacity: 0 }, { opacity: 1, duration: 0.4 }, 12.4);
+    tl.to(sBox.chars, { opacity: 1, y: 0, startAt: { y: -50, scale: 0.4 }, scale: 1, stagger: 0.03, duration: 0.45, ease: 'back.out(2.2)' }, 12.8);
+    tl.to('#bigBow', { scale: 0, rotation: 90, duration: 0.45, ease: 'back.in(2)' }, 13.3);
+    tl.fromTo('#ribbonL', { drawSVG: '100%' }, { drawSVG: '0%', duration: 0.35, ease: 'power1.in' }, 13.5);
+    tl.fromTo('#ribbonV', { drawSVG: '100%' }, { drawSVG: '100% 100%', duration: 0.45, ease: 'power1.in' }, 13.5);
+    tl.to('#bigLid', { y: -700, x: 260, rotation: 40, duration: 0.6, ease: 'power2.in' }, 13.9);
+    tl.to('#bigLid', { opacity: 0, duration: 0.2 }, 14.35);
+    burst('openSparks', 540, 1200, 14, 14.1, '#F2C14E');
+    const SLOTS = [['#oiHat', 220, 820, 0.55], ['#oiScarf', 860, 820, 0.55], ['#oiGloves', 200, 1130, 0.5], ['#oiSocks', 880, 1130, 0.5], ['#oiCard', 540, 640, 0.55]];
+    SLOTS.forEach(([sel, x, y, s], i) => {
+      const at = 14.4 + i * 0.25;
+      tl.set(sel, { x: 540, y: 1220, scale: 0.08, opacity: 0, transformOrigin: '50% 50%' }, 0);
+      tl.to(sel, { opacity: 1, duration: 0.1 }, at);
+      tl.to(sel, { motionPath: { path: [{ x: 540, y: 1220 }, { x: (540 + x) / 2, y: Math.min(y, 1220) - (i === 4 ? 120 : 260) }, { x, y }], curviness: 1.3 }, scale: s, rotation: (i % 2 ? 10 : -10), duration: 0.85, ease: 'power2.out' }, at);
+    });
+    tl.to(sBoxSub.words, { opacity: 1, y: 0, startAt: { y: 20 }, stagger: 0.12, duration: 0.35 }, 15.2);
+    tl.to(['#oiHat', '#oiScarf', '#oiGloves', '#oiSocks', '#bigBox', '#tBox', '#tBoxSub'], { opacity: 0, duration: 0.4 }, 16.4);
+    tl.to('#oiCard', { x: 540, y: 940, scale: 1.6, rotation: 0, duration: 0.6, ease: 'power2.inOut' }, 16.4);
+    tl.to('#sOpen', { opacity: 0, duration: 0.3 }, 16.95);
+
+    // ===== E: the card 16.9–21.0 =====
+    tl.fromTo('#sCard', { opacity: 0 }, { opacity: 1, duration: 0.3 }, 16.9);
+    tl.fromTo('#cardLeft', { scaleX: 0 }, { scaleX: 1, duration: 0.55, ease: 'power3.out' }, 17.1);
+    tl.fromTo('#cardRight', { scaleX: 0.3 }, { scaleX: 1, duration: 0.45, ease: 'power3.out' }, 17.1);
+    tl.fromTo('#h1', { drawSVG: '0%' }, { drawSVG: '100%', duration: 0.5 }, 17.6);
+    tl.fromTo('#farPath', { drawSVG: '0%' }, { drawSVG: '100%', duration: 0.7, ease: 'none' }, 17.9);
+    tl.fromTo('#h2', { drawSVG: '0%' }, { drawSVG: '100%', duration: 0.5 }, 18.5);
+    tl.to(sCard.chars, { opacity: 1, duration: 0.05, stagger: 0.065, ease: 'none' }, 17.8);
+    tl.fromTo('#cardHeart', { drawSVG: '0%' }, { drawSVG: '100%', duration: 0.7, ease: 'power1.inOut' }, 19.6);
+    tl.to('#cardHeart', { attr: { fill: '#F3C7C3' }, duration: 0.4 }, 20.2);
+    tl.to('#tCard', { autoAlpha: 0, duration: 0.3 }, 20.8);
+    tl.to('#sCard', { opacity: 0, duration: 0.3 }, 20.8);
+
+    // ===== F: she wears the white scarf 20.9–25.2 =====
+    tl.fromTo('#sHug', { opacity: 0 }, { opacity: 1, duration: 0.4 }, 20.9);
+    tl.to('#hgEyes', { opacity: 0, duration: 0.05 }, 21.3);
+    tl.to('#hgHappy', { opacity: 1, duration: 0.05 }, 21.3);
+    tl.set('#flyScarf', { x: 980, y: 250, scale: 0.4, rotation: 160, opacity: 0, transformOrigin: '50% 50%' }, 0);
+    tl.to('#flyScarf', { opacity: 1, duration: 0.1 }, 21.5);
+    tl.to('#flyScarf', { motionPath: { path: [{ x: 980, y: 250 }, { x: 760, y: 520 }, { x: 600, y: 820 }, { x: 540, y: 1150 }], curviness: 1.4 }, scale: 0.9, rotation: 0, duration: 0.9, ease: 'power2.inOut' }, 21.5);
+    tl.to('#flyScarf', { opacity: 0, duration: 0.2 }, 22.35);
+    tl.to('#wornScarfW', { opacity: 1, duration: 0.2 }, 22.35);
+    tl.to('#girlHug', { rotation: 3, duration: 0.6, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 22.4);
+    tl.to('#hugGlow', { opacity: 0.8, duration: 0.8 }, 22.4);
+    burst('hugSparks', 540, 1150, 16, 22.4);
+    hearts('hugHearts', 540, 1100, 10, 22.5, 700);
+    tl.to(sFinal.chars, { opacity: 1, y: 0, startAt: { y: 30 }, stagger: 0.03, duration: 0.4, ease: 'back.out(2)' }, 22.9);
+    tl.to('#tFinal', { autoAlpha: 0, duration: 0.3 }, 25.0);
+    tl.to('#sHug', { opacity: 0, duration: 0.3 }, 25.1);
+
+    // ===== G: outro 25.1–29 =====
+    tl.fromTo('#sOutro', { opacity: 0 }, { opacity: 1, duration: 0.4 }, 25.1);
+    tl.fromTo('#logo', { scale: 0 }, { scale: 1, duration: 0.7, ease: 'back.out(1.8)' }, 25.3);
+    tl.to(sOutro.chars, { opacity: 1, y: 0, startAt: { y: 30 }, stagger: 0.03, duration: 0.35, ease: 'back.out(2)' }, 25.8);
+    tl.fromTo('#pricePill', { scale: 0 }, { scale: 1, duration: 0.45, ease: 'back.out(2.2)' }, 26.3);
+    tl.fromTo('#addr', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5 }, 26.7);
+    tl.fromTo('#cta', { scale: 0 }, { scale: 1, duration: 0.5, ease: 'back.out(2)' }, 27.1);
+    tl.to('#cta', { scale: 1.04, duration: 0.4, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 27.6);
+    tl.to({}, { duration: 0.01 }, DURATION - 0.01);
+
+    window.renderAt = t => { tl.seek(t, false); ambient(t); };
+    window.renderAt(0);
+    window.__ready = true;
+    return tl;
+  }
+
+  window.DURATION = DURATION;
+  const params = new URLSearchParams(location.search);
+  document.fonts.ready.then(() => {
+    build();
+    if (params.has('render')) return;
+    document.body.classList.add('preview');
+    const fit = () => { $('wrap').style.transform = `scale(${Math.min(innerHeight / 1920, innerWidth / 1080)})`; };
+    fit(); addEventListener('resize', fit);
+    if (params.has('t')) { window.renderAt(parseFloat(params.get('t'))); return; }
+    let start = null;
+    const loop = ts => { if (start === null) start = ts; window.renderAt(((ts - start) / 1000) % DURATION); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  });
+})();
+</script>
+</body>
+</html>

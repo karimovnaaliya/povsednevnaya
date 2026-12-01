@@ -22,6 +22,8 @@ const path = require('path');
     await document.fonts.load("700 40px 'Caveat'");
     await document.fonts.ready;
   });
+  // pages that build their animation asynchronously (e.g. GSAP + SplitText) set window.__ready
+  await page.waitForFunction(() => window.__ready !== false, null, { timeout: 30000 });
   const clip = { x: 0, y: 0, width: 1080, height: 1920 };
 
   if (out === '--stills') {
