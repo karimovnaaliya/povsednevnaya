@@ -13,7 +13,8 @@ const path = require('path');
   if (!input) { console.error('usage: node render.js <page.html> <out.mp4|--stills t1,t2> [fps]'); process.exit(1); }
   const url = 'file://' + path.resolve(input) + '?render=1';
 
-  const browser = await chromium.launch();
+  // --allow-file-access-from-files lets ES modules (three.js) load from file://
+  const browser = await chromium.launch({ args: ['--allow-file-access-from-files', '--enable-unsafe-swiftshader'] });
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   await page.goto(url, { waitUntil: 'networkidle' });
   await page.evaluate(async () => {

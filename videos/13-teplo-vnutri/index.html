@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>My Warm Box — Тепло внутри (3D)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&family=Caveat:wght@600;700&display=block" rel="stylesheet">
+<script src="../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../node_modules/gsap/dist/SplitText.min.js"></script>
+<script type="importmap">
+{ "imports": { "three": "../node_modules/three/build/three.module.js", "three/addons/": "../node_modules/three/examples/jsm/" } }
+</script>
+<style>
+  html, body { margin: 0; padding: 0; background: #0b0f1e; }
+  #wrap { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  body.preview { display: flex; justify-content: center; }
+  body.preview #wrap { transform-origin: top center; }
+  canvas#gl { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  .txt { position: absolute; left: 0; width: 1080px; text-align: center; opacity: 0; visibility: hidden; font-kerning: none; }
+  .title { top: 210px; font-family: 'Lora', serif; font-weight: 700; font-size: 84px; line-height: 1.15; color: #FFF6E8; text-shadow: 0 6px 30px rgba(0,0,0,.55); }
+  .hand { font-family: 'Caveat', cursive; font-weight: 700; }
+  .label { top: 1560px; font-size: 104px; color: #FFF1DC; text-shadow: 0 6px 26px rgba(0,0,0,.6); }
+  #outro { position: absolute; inset: 0; background: #F4ECE2; opacity: 0; }
+  #outro svg { position: absolute; inset: 0; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <div id="tA" class="txt title hand" style="font-size:108px">Когда за окном мороз…</div>
+  <div id="tB" class="txt title hand" style="font-size:108px;color:#FFD59A">…подари тепло</div>
+  <div id="l0" class="txt label hand">шапка</div>
+  <div id="l1" class="txt label hand">шарф</div>
+  <div id="l2" class="txt label hand">перчатки</div>
+  <div id="l3" class="txt label hand">носки</div>
+  <div id="l4" class="txt label hand">открытка</div>
+  <div id="tC" class="txt title">Тёплый бокс 5 в 1</div>
+  <div id="tD" class="txt title hand" style="font-size:112px;color:#FFE3B8">Подарок, который греет</div>
+  <div id="outro">
+    <svg viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <g id="logoIcon" fill="none" stroke="#5A3E2B" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+          <rect x="-62" y="-20" width="124" height="86" rx="4"/><rect x="-72" y="-46" width="144" height="28" rx="4"/>
+          <path d="M0,-46 V66"/><path d="M0,-46 C-22,-86 -62,-78 -48,-56 C-40,-46 -16,-46 0,-46 Z"/><path d="M0,-46 C22,-86 62,-78 48,-56 C40,-46 16,-46 0,-46 Z"/>
+          <path d="M-40,10 L40,10" stroke-width="5" opacity="0.6"/><path d="M-40,34 L40,34" stroke-width="5" opacity="0.6"/>
+        </g>
+        <path id="pin" d="M0,26 C-16,6 -22,-2 -22,-10 A22,22 0 1 1 22,-10 C22,-2 16,6 0,26 Z M0,-18 a8,8 0 1 0 0.01,0 Z" fill-rule="evenodd"/>
+      </defs>
+      <g id="oLogo" transform="translate(540 600)">
+        <circle r="230" fill="#F7F0E6" stroke="#5A3E2B" stroke-width="5"/>
+        <use href="#logoIcon" transform="translate(0 -84) scale(0.85)"/>
+        <text x="0" y="64" text-anchor="middle" font-family="Lora" font-size="82" font-weight="700" fill="#5A3E2B">My Warm</text>
+        <text x="0" y="148" text-anchor="middle" font-family="Lora" font-size="82" font-weight="700" fill="#5A3E2B">Box</text>
+      </g>
+      <text id="oTitle" x="540" y="1010" text-anchor="middle" font-family="Lora" font-size="66" font-weight="700" fill="#4A3426">Тёплый бокс 5 в 1</text>
+      <g id="oPrice"><rect x="340" y="1060" width="400" height="104" rx="52" fill="#C2473D"/>
+        <text x="540" y="1132" text-anchor="middle" font-family="Lora" font-size="60" font-weight="700" fill="#FFFDF9">1 699 с</text></g>
+      <g id="oAddr" font-family="Lora" font-size="42" fill="#4A3426">
+        <text x="540" y="1250" text-anchor="middle" font-weight="700">Доставка по всему КР</text>
+        <use href="#pin" transform="translate(150 1320)" fill="#C2473D"/><text x="190" y="1332">Бишкек — ТЦ Caravan, 2 этаж, 87B</text>
+        <use href="#pin" transform="translate(150 1395)" fill="#C2473D"/><text x="190" y="1407">Ош — ТЦ Maxcom</text>
+      </g>
+      <g id="oCta"><rect x="190" y="1480" width="700" height="116" rx="58" fill="#A63A32"/>
+        <text x="540" y="1555" text-anchor="middle" font-family="Lora" font-size="46" font-weight="700" fill="#FFFDF9">Заказ в Direct / WhatsApp</text></g>
+    </svg>
+  </div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+window.__ready = false;
+const DURATION = 23;
+window.DURATION = DURATION;
+
+// ---------- helpers ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, p) => a + (b - a) * p;
+const easeOut = p => 1 - Math.pow(1 - p, 3);
+const easeInOut = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const easeBack = p => { const c = 1.7; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+let seed = 7;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+function canvasTex(w, h, draw, repeat) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  if (repeat) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(repeat[0], repeat[1]); }
+  return t;
+}
+// knit "V" stitches; returns {map, bump}
+function knit(base, dark, repeat, rib) {
+  const draw = (col, line) => (g, w, h) => {
+    g.fillStyle = col; g.fillRect(0, 0, w, h);
+    const cols = 8, rows = 10, cw = w / cols, rh = h / rows;
+    g.strokeStyle = line; g.lineWidth = cw * 0.16; g.lineCap = 'round';
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const x = c * cw, y = r * rh;
+      if (rib) { g.beginPath(); g.moveTo(x + cw * .5, y); g.lineTo(x + cw * .5, y + rh); g.stroke(); continue; }
+      g.beginPath(); g.moveTo(x + cw * .12, y + rh * .1); g.quadraticCurveTo(x + cw * .25, y + rh * .75, x + cw * .5, y + rh * .95);
+      g.moveTo(x + cw * .88, y + rh * .1); g.quadraticCurveTo(x + cw * .75, y + rh * .75, x + cw * .5, y + rh * .95); g.stroke();
+    }
+    for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(0,0,0,${Math.random() * 0.05})`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
+  };
+  const map = canvasTex(256, 256, draw(base, dark), repeat);
+  const bump = canvasTex(256, 256, draw('#ffffff', '#555555'), repeat);
+  bump.colorSpace = THREE.NoColorSpace;
+  return { map, bump };
+}
+const knitMat = (base, dark, rep, rib) => {
+  const k = knit(base, dark, rep, rib);
+  return new THREE.MeshStandardMaterial({ map: k.map, bumpMap: k.bump, bumpScale: 3, roughness: 0.95, metalness: 0 });
+};
+const radialTex = (inner, outer) => canvasTex(128, 128, (g, w) => {
+  const gr = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2);
+  gr.addColorStop(0, inner); gr.addColorStop(1, outer); g.fillStyle = gr; g.fillRect(0, 0, w, w);
+});
+
+async function build() {
+  await document.fonts.ready;
+  const canvas = document.getElementById('gl');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(1); renderer.setSize(1080, 1920, false);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const scene = new THREE.Scene();
+  scene.background = canvasTex(64, 512, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, 0, h);
+    gr.addColorStop(0, '#0B1230'); gr.addColorStop(0.55, '#1C2A5C'); gr.addColorStop(1, '#2C2440'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  });
+  scene.fog = new THREE.Fog(0x1a2148, 9, 26);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.35;
+
+  const camera = new THREE.PerspectiveCamera(45, 1080 / 1920, 0.1, 60);
+
+  // ---------- lights ----------
+  const hemi = new THREE.HemisphereLight(0x9db7ff, 0x2a1d18, 0.9); scene.add(hemi);
+  const moon = new THREE.DirectionalLight(0xbcd0ff, 2.2);
+  moon.position.set(-4, 7, 3); moon.castShadow = true;
+  moon.shadow.mapSize.set(1024, 1024); moon.shadow.camera.left = -4; moon.shadow.camera.right = 4;
+  moon.shadow.camera.top = 4; moon.shadow.camera.bottom = -4; moon.shadow.radius = 6; moon.shadow.bias = -0.0008;
+  scene.add(moon);
+  const warm = new THREE.PointLight(0xffb866, 0, 12, 2); warm.position.set(0, 1.35, 0); warm.castShadow = false; scene.add(warm);
+  const rim = new THREE.PointLight(0xff9f6b, 0, 14, 2); rim.position.set(2.5, 2.5, -2); scene.add(rim);
+
+  // ---------- ground: wooden porch with snow ----------
+  const woodTex = canvasTex(512, 512, (g, w, h) => {
+    g.fillStyle = '#6b4a35'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#74513a' : '#5f412f'; g.fillRect(0, i * h / 8, w, h / 8 - 4); }
+    for (let i = 0; i < 260; i++) { g.strokeStyle = `rgba(30,18,10,${0.08 + Math.random() * 0.12})`; g.lineWidth = 1 + Math.random() * 2;
+      const y = Math.random() * h; g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(w * .3, y + 6, w * .6, y - 6, w, y + 2); g.stroke(); }
+  }, [3, 3]);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.85 }));
+  ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+  const snowMat = new THREE.MeshStandardMaterial({ color: 0xf2f5ff, roughness: 0.9 });
+  for (let i = 0; i < 26; i++) {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(0.4 + rnd() * 0.7, 20, 12), snowMat);
+    const a = rnd() * Math.PI * 2, r = 2.4 + rnd() * 5;
+    const z = -3.2 - rnd() * 5, x = (rnd() - 0.5) * 12;
+    m.position.set(x, -0.2, z); m.scale.y = 0.55; m.receiveShadow = true; scene.add(m);
+  }
+
+  // bokeh lights far behind
+  const bokehTex = radialTex('rgba(255,210,140,1)', 'rgba(255,210,140,0)');
+  const bokehs = [];
+  for (let i = 0; i < 26; i++) {
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: bokehTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.5 }));
+    s.position.set((rnd() - 0.5) * 18, 1 + rnd() * 7, -9 - rnd() * 8); const sc = 0.6 + rnd() * 1.4; s.scale.set(sc, sc, 1);
+    s.userData.ph = rnd() * 6; scene.add(s); bokehs.push(s);
+  }
+
+  // ---------- the gift box ----------
+  const white = new THREE.MeshStandardMaterial({ color: 0xfbf8f2, roughness: 0.55 });
+  const satin = new THREE.MeshStandardMaterial({ color: 0xa8302a, roughness: 0.32, metalness: 0.15 });
+  const box = new THREE.Group(); scene.add(box);
+  const body = new THREE.Mesh(new RoundedBoxGeometry(1.7, 1.05, 1.25, 4, 0.04), white);
+  body.position.y = 0.525; body.castShadow = body.receiveShadow = true; box.add(body);
+  const frontTex = canvasTex(1024, 640, (g, w, h) => {
+    g.fillStyle = '#fbf8f2'; g.fillRect(0, 0, w, h);
+    const k = (x, y, ww, hh) => { g.fillStyle = '#f1e7d8'; g.fillRect(x, y, ww, hh);
+      g.strokeStyle = '#dccab2'; g.lineWidth = 6; g.lineCap = 'round';
+      for (let yy = y + 10; yy < y + hh; yy += 36) for (let xx = x + 10; xx < x + ww; xx += 40) {
+        g.beginPath(); g.moveTo(xx, yy); g.quadraticCurveTo(xx + 6, yy + 24, xx + 18, yy + 30); g.moveTo(xx + 36, yy); g.quadraticCurveTo(xx + 30, yy + 24, xx + 18, yy + 30); g.stroke(); } };
+    g.save(); g.beginPath(); g.roundRect(150, 120, 724, 400, 22); g.clip(); k(150, 120, 724, 400);
+    g.fillStyle = '#e6d3bb'; g.beginPath(); g.moveTo(150, 360); g.bezierCurveTo(350, 280, 520, 420, 700, 330); g.lineTo(874, 330); g.lineTo(874, 520); g.lineTo(150, 520); g.fill();
+    const gl = g.createLinearGradient(150, 120, 874, 520); gl.addColorStop(0, 'rgba(255,255,255,.55)'); gl.addColorStop(.45, 'rgba(255,255,255,.05)'); gl.addColorStop(.55, 'rgba(255,255,255,.3)'); gl.addColorStop(1, 'rgba(255,255,255,.04)');
+    g.fillStyle = gl; g.fillRect(150, 120, 724, 400); g.restore();
+    g.strokeStyle = '#e2d6c6'; g.lineWidth = 6; g.beginPath(); g.roundRect(150, 120, 724, 400, 22); g.stroke();
+    g.fillStyle = '#f4ece0'; g.beginPath(); g.arc(900, 560, 62, 0, 7); g.fill(); g.strokeStyle = '#5a3e2b'; g.lineWidth = 4; g.stroke();
+    g.fillStyle = '#5a3e2b'; g.font = '700 26px Lora'; g.textAlign = 'center'; g.fillText('My Warm', 900, 556); g.fillText('Box', 900, 586);
+  });
+  const front = new THREE.Mesh(new THREE.PlaneGeometry(1.66, 1.0), new THREE.MeshStandardMaterial({ map: frontTex, roughness: 0.5 }));
+  front.position.set(0, 0.525, 0.627); box.add(front);
+  const bandV = new THREE.Mesh(new THREE.BoxGeometry(0.16, 1.07, 1.27), satin); bandV.position.y = 0.525; bandV.castShadow = true; box.add(bandV);
+  // glowing interior (seen once the lid is off)
+  const insideMat = new THREE.MeshStandardMaterial({ color: 0x3a2418, emissive: 0xffa64d, emissiveIntensity: 0, roughness: 1 });
+  const inside = new THREE.Mesh(new THREE.PlaneGeometry(1.58, 1.13), insideMat); inside.rotation.x = -Math.PI / 2; inside.position.y = 1.056; box.add(inside);
+  // lid with ribbon + bow
+  const lid = new THREE.Group(); lid.position.y = 1.15; box.add(lid);
+  const lidMesh = new THREE.Mesh(new RoundedBoxGeometry(1.8, 0.24, 1.35, 4, 0.04), white); lidMesh.castShadow = true; lidMesh.receiveShadow = true; lid.add(lidMesh);
+  const lidBandA = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.25, 1.36), satin); lid.add(lidBandA);
+  const lidBandB = new THREE.Mesh(new THREE.BoxGeometry(1.81, 0.25, 0.17), satin); lid.add(lidBandB);
+  const bow = new THREE.Group(); bow.position.y = 0.14; lid.add(bow);
+  [-1, 1].forEach(s => {
+    const loop = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.06, 16, 40), satin);
+    loop.scale.set(1.2, 0.75, 0.6); loop.position.set(0.2 * s, 0.13, 0); loop.rotation.z = -0.5 * s; loop.castShadow = true; bow.add(loop);
+    const tail = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.02, 0.42), satin); tail.position.set(0.12 * s, 0.01, 0.2); tail.rotation.y = 0.5 * s; bow.add(tail);
+  });
+  const knot = new THREE.Mesh(new THREE.SphereGeometry(0.085, 24, 16), satin); knot.position.y = 0.1; knot.castShadow = true; bow.add(knot);
+
+  // glow sprite above the opening
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: radialTex('rgba(255,200,120,1)', 'rgba(255,170,80,0)'), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 }));
+  glow.position.set(0, 1.3, 0.1); scene.add(glow);
+
+  // ---------- the five knitted items ----------
+  const cream = knitMat('#fbf6ee', '#e0d2bd', [3, 3]);
+  const creamRib = knitMat('#f3eadd', '#dccbb4', [6, 1], true);
+  const latte = knitMat('#e9d8c1', '#cfb798', [2, 3]);
+  const latteRib = knitMat('#e0ccb1', '#c4aa88', [6, 1], true);
+  const items = [];
+  const mk = (geo, mat, parent, pos, rot, scl) => {
+    const m = new THREE.Mesh(geo, mat); m.castShadow = true; m.receiveShadow = true;
+    if (pos) m.position.set(...pos); if (rot) m.rotation.set(...rot); if (scl) m.scale.set(...scl); parent.add(m); return m;
+  };
+  // hat
+  const hat = new THREE.Group();
+  const prof = []; for (let i = 0; i <= 24; i++) { const a = (i / 24) * Math.PI / 2; prof.push(new THREE.Vector2(0.3 * Math.cos(a) + 0.02 * Math.cos(a), 0.42 * Math.sin(a))); }
+  mk(new THREE.LatheGeometry(prof, 48), cream, hat, [0, 0.1, 0]);
+  mk(new THREE.CylinderGeometry(0.335, 0.33, 0.16, 48), creamRib, hat, [0, 0.06, 0]);
+  const pomTex = canvasTex(128, 128, (g, w, h) => { g.fillStyle = '#fffdf8'; g.fillRect(0, 0, w, h); for (let i = 0; i < 2500; i++) { const v = 200 + Math.random() * 55 | 0; g.fillStyle = `rgb(${v},${v - 6},${v - 14})`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); } });
+  mk(new THREE.SphereGeometry(0.12, 32, 24), new THREE.MeshStandardMaterial({ map: pomTex, bumpMap: pomTex, bumpScale: 6, roughness: 1 }), hat, [0, 0.56, 0]);
+  items.push(hat);
+  // scarf, neatly folded, with fringe
+  const scarf = new THREE.Group();
+  [0, 1, 2].forEach(k => mk(new RoundedBoxGeometry(0.95, 0.075, 0.46, 3, 0.03), cream, scarf, [k * 0.015, k * 0.075, -k * 0.01]));
+  for (let i = 0; i < 11; i++) mk(new THREE.CylinderGeometry(0.012, 0.01, 0.16, 6), creamRib, scarf, [-0.53, 0.0, -0.2 + i * 0.04], [0, 0, Math.PI / 2 - 0.25]);
+  items.push(scarf);
+  // gloves
+  const gloves = new THREE.Group();
+  const glove = (side) => {
+    const g = new THREE.Group();
+    mk(new RoundedBoxGeometry(0.3, 0.34, 0.11, 4, 0.05), cream, g, [0, 0, 0]);
+    [-0.105, -0.035, 0.035, 0.105].forEach((x, i) => mk(new THREE.CapsuleGeometry(0.034, [0.14, 0.18, 0.17, 0.12][i], 6, 12), cream, g, [x, 0.25 + [0.07, 0.09, 0.085, 0.06][i] / 2, 0]));
+    mk(new THREE.CapsuleGeometry(0.036, 0.13, 6, 12), cream, g, [0.17 * side, 0.02, 0], [0, 0, -0.75 * side]);
+    mk(new RoundedBoxGeometry(0.32, 0.13, 0.12, 3, 0.04), creamRib, g, [0, -0.22, 0]);
+    g.position.x = -0.2 * side; g.rotation.z = 0.18 * side; return g;
+  };
+  gloves.add(glove(1)); gloves.add(glove(-1));
+  items.push(gloves);
+  // socks
+  const socks = new THREE.Group();
+  const sock = (x, rz) => {
+    const g = new THREE.Group();
+    mk(new THREE.CapsuleGeometry(0.095, 0.32, 8, 16), latte, g, [0, 0, 0]);
+    mk(new THREE.CapsuleGeometry(0.09, 0.22, 8, 16), latte, g, [0.13, -0.2, 0], [0, 0, Math.PI / 2]);
+    mk(new THREE.CylinderGeometry(0.1, 0.1, 0.12, 24), latteRib, g, [0, 0.22, 0]);
+    g.position.x = x; g.rotation.z = rz; return g;
+  };
+  socks.add(sock(-0.14, 0.08)); socks.add(sock(0.12, -0.06));
+  items.push(socks);
+  // card
+  const cardTex = canvasTex(512, 720, (g, w, h) => {
+    g.fillStyle = '#fffdf9'; g.fillRect(0, 0, w, h); g.fillStyle = '#c2473d'; g.fillRect(0, 0, w, 40);
+    g.save(); g.translate(w / 2, 300); g.scale(3.2, 3.2); g.beginPath();
+    g.moveTo(0, -12); g.bezierCurveTo(-14, -30, -40, -14, -22, 6); g.lineTo(0, 26); g.lineTo(22, 6); g.bezierCurveTo(40, -14, 14, -30, 0, -12); g.fill(); g.restore();
+    g.fillStyle = '#5a3e2b'; g.font = '700 84px Caveat'; g.textAlign = 'center'; g.fillText('С любовью', w / 2, 560);
+  });
+  const card = new THREE.Group();
+  const cardBody = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.7, 0.012), [white, white, white, white, new THREE.MeshStandardMaterial({ map: cardTex, roughness: 0.6 }), white]);
+  cardBody.castShadow = true; card.add(cardBody);
+  items.push(card);
+  items.forEach(it => { it.visible = false; scene.add(it); });
+
+  const SLOTS = [[-0.95, 2.2, 0.3], [0.95, 2.25, 0.25], [-1.0, 1.3, 0.85], [1.0, 1.3, 0.85], [0, 2.8, 0.15]];
+  const ITEM_SCALE = [1.15, 1.1, 1.15, 1.2, 1.25];
+  const ITEM_T0 = 6.8, ITEM_GAP = 1.1;
+
+  // ---------- snow / golden sparkles ----------
+  const N = 1400;
+  const pos = new Float32Array(N * 3), base = [];
+  for (let i = 0; i < N; i++) base.push([(rnd() - 0.5) * 12, rnd() * 9, -7 + rnd() * 10, 0.5 + rnd() * 0.7, rnd() * 6]);
+  const pgeo = new THREE.BufferGeometry(); pgeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const flakeTex = radialTex('rgba(255,255,255,1)', 'rgba(255,255,255,0)');
+  const pmat = new THREE.PointsMaterial({ map: flakeTex, size: 0.07, transparent: true, depthWrite: false, color: 0xffffff, sizeAttenuation: true });
+  scene.add(new THREE.Points(pgeo, pmat));
+
+  // ---------- GSAP text timeline ----------
+  gsap.registerPlugin(SplitText);
+  const tl = gsap.timeline({ paused: true });
+  const showChars = (id, at, out) => {
+    const s = SplitText.create('#' + id, { type: 'words,chars', aria: 'none' });
+    tl.set('#' + id, { autoAlpha: 1 }, 0);
+    tl.fromTo(s.chars, { opacity: 0, y: 40, rotation: -6 }, { opacity: 1, y: 0, rotation: 0, stagger: 0.035, duration: 0.5, ease: 'back.out(2)' }, at);
+    if (out) tl.to('#' + id, { autoAlpha: 0, y: -30, duration: 0.4 }, out);
+  };
+  showChars('tA', 0.4, 3.0);
+  showChars('tB', 3.3, 5.6);
+  for (let i = 0; i < 5; i++) {
+    const s0 = ITEM_T0 + i * ITEM_GAP;
+    tl.fromTo('#l' + i, { autoAlpha: 0, y: 30, scale: 0.8 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.35, ease: 'back.out(2)' }, s0 + 0.55);
+    tl.to('#l' + i, { autoAlpha: 0, duration: 0.25 }, s0 + 1.35);
+  }
+  showChars('tC', 12.6, 15.3);
+  showChars('tD', 16.0, 18.1);
+  tl.to('#outro', { opacity: 1, duration: 0.5 }, 18.3);
+  tl.fromTo('#oLogo', { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.7, ease: 'back.out(1.8)' }, 18.6);
+  tl.fromTo('#oTitle', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5 }, 19.1);
+  tl.fromTo('#oPrice', { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.45, ease: 'back.out(2.2)' }, 19.5);
+  tl.fromTo('#oAddr', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5 }, 19.9);
+  tl.fromTo('#oCta', { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.5, ease: 'back.out(2)' }, 20.3);
+  tl.to('#oCta', { scale: 1.04, duration: 0.4, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 20.9);
+  tl.to({}, { duration: 0.01 }, DURATION - 0.01);
+
+  const camPos = new THREE.Vector3(), camTarget = new THREE.Vector3();
+  const qTmp = new THREE.Quaternion(), m4 = new THREE.Matrix4();
+
+  function render3D(t) {
+    const w = easeInOut(seg(t, 5.8, 8.0));                    // warmth 0..1
+    // camera: dolly in, then slow orbit, then push toward the card
+    const d = easeInOut(seg(t, 0, 6));
+    let radius = lerp(11.5, 6.9, d), height = lerp(4.6, 2.5, d), ang = 0.18 * Math.sin(t * 0.15);
+    ang += lerp(0, -0.75, easeInOut(seg(t, 12.3, 15.6)));
+    camTarget.set(0, lerp(1.1, 1.6, d), 0);
+    camPos.set(Math.sin(ang) * radius, height, Math.cos(ang) * radius);
+    const push = easeInOut(seg(t, 15.6, 17.0));
+    const cardWorld = new THREE.Vector3(...SLOTS[4]);
+    if (push > 0) { camTarget.lerp(cardWorld, push); camPos.lerp(cardWorld.clone().add(new THREE.Vector3(Math.sin(ang) * 2.0, 0.15, Math.cos(ang) * 2.0)), push * 0.85); }
+    camera.position.copy(camPos); camera.lookAt(camTarget);
+
+    // lights: cold moonlight -> warm glow
+    hemi.color.setRGB(lerp(0.62, 1.0, w), lerp(0.72, 0.82, w), lerp(1.0, 0.62, w));
+    hemi.intensity = lerp(0.9, 1.3, w);
+    moon.intensity = lerp(2.2, 1.0, w);
+    warm.intensity = lerp(0, 9, w) * (1 + 0.05 * Math.sin(t * 9));
+    rim.intensity = lerp(0, 6, w);
+    scene.environmentIntensity = lerp(0.35, 0.7, w);
+    renderer.toneMappingExposure = lerp(0.95, 1.15, w);
+    insideMat.emissiveIntensity = lerp(0, 2.2, w);
+    glow.material.opacity = 0.9 * w * (0.92 + 0.08 * Math.sin(t * 6)); const gs = lerp(0.5, 3.6, w); glow.scale.set(gs, gs, 1);
+    bokehs.forEach(b => b.material.opacity = (0.35 + 0.25 * Math.sin(t * 1.3 + b.userData.ph)) * lerp(0.8, 1.2, w));
+
+    // bow unties 3.8–4.6, lid flies off 4.8–5.9
+    const bp = easeInOut(seg(t, 3.8, 4.6));
+    bow.scale.setScalar(Math.max(0.001, 1 - bp)); bow.rotation.y = bp * 3;
+    lidBandA.scale.x = lidBandB.scale.z = Math.max(0.001, 1 - easeInOut(seg(t, 4.3, 4.8)));
+    const lp = seg(t, 4.8, 5.9), le = lp * lp;
+    lid.position.set(1.1 * le, 1.15 + 1.6 * easeOut(lp), -3.5 * le);
+    lid.rotation.set(-0.9 * le, 0, -1.2 * le);
+    lid.visible = lp < 1;
+    // a tiny wobble before it pops
+    box.rotation.z = t > 4.5 && t < 4.9 ? Math.sin(t * 60) * 0.015 : 0;
+
+    // items rise and float
+    items.forEach((it, i) => {
+      const s0 = ITEM_T0 + i * ITEM_GAP, p = seg(t, s0, s0 + 1.0), pe = easeOut(p);
+      it.visible = p > 0;
+      const [sx, sy, sz] = SLOTS[i];
+      let x = lerp(0, sx, pe), y = lerp(0.8, sy, pe) + Math.sin(Math.PI * p) * 0.55, z = lerp(0, sz, pe);
+      if (p >= 1) y += Math.sin(t * 1.8 + i) * 0.05;
+      const sc = lerp(0.15, ITEM_SCALE[i], easeBack(p));
+      it.position.set(x, y, z); it.scale.setScalar(Math.max(0.001, sc));
+      it.rotation.set(0.25 * Math.sin(t * 0.9 + i), i === 4 ? (1 - pe) * 6.283 + 0.35 * Math.sin(t * 0.8) : (1 - pe) * 4 + t * 0.35 + i, 0.08 * Math.sin(t * 1.3 + i));
+      if (i === 4) {             // the card turns to face the camera during the push
+        if (push > 0) {
+          it.position.lerp(cardWorld, 1);
+          m4.lookAt(camPos, it.position, camera.up); qTmp.setFromRotationMatrix(m4);
+          const q = new THREE.Quaternion().setFromRotationMatrix(m4);
+          it.quaternion.slerp(q, push);
+        }
+      }
+    });
+
+    // snow: falls fast in the cold, slows and turns golden in the warmth
+    const fall = 0.9 * Math.min(t, 6) + 0.25 * Math.max(0, t - 6);
+    for (let i = 0; i < N; i++) {
+      const [x, y0, z, sp, ph] = base[i];
+      pos[i * 3] = x + Math.sin(t * 0.7 + ph) * 0.25;
+      pos[i * 3 + 1] = ((y0 - fall * sp) % 9 + 9) % 9 - 0.5;
+      pos[i * 3 + 2] = z;
+    }
+    pgeo.attributes.position.needsUpdate = true;
+    pmat.color.setRGB(1, lerp(1, 0.85, w), lerp(1, 0.55, w));
+    pmat.size = lerp(0.07, 0.085, w);
+
+    renderer.render(scene, camera);
+  }
+
+  window.renderAt = t => { tl.seek(t, false); render3D(t); };
+  window.renderAt(0);
+  window.__ready = true;
+}
+
+build().then(() => {
+  const params = new URLSearchParams(location.search);
+  if (params.has('render')) return;
+  document.body.classList.add('preview');
+  const wrap = document.getElementById('wrap');
+  const fit = () => { wrap.style.transform = `scale(${Math.min(innerHeight / 1920, innerWidth / 1080)})`; };
+  fit(); addEventListener('resize', fit);
+  if (params.has('t')) { window.renderAt(parseFloat(params.get('t'))); return; }
+  let start = null;
+  const loop = ts => { if (start === null) start = ts; window.renderAt(((ts - start) / 1000) % DURATION); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+});
+</script>
+</body>
+</html>
