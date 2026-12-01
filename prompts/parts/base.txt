@@ -1,0 +1,63 @@
+I want you to make an animation for me. Follow these instructions.
+
+BEFORE YOU START
+Check my request for these four things, and ask me only for the ones I haven't given you, in one short message, with the default for each:
+1. Length (default: 30 seconds).
+2. Topic: what it's about. It can be a story (characters, a plot) or an explainer (how something works). If it's clear which one, don't ask. There's no default topic, so don't start until you have one.
+3. Style (default: Winter Storybook, described below). I might name a style or point you to an example video or image.
+4. Plan it together first, or get straight to work (default: straight to work).
+If I say "you pick" or "default", use the defaults. Don't invent other requirements. When you deliver, tell me in one line any choice you made for me.
+
+Fixed settings: vertical 9:16 at 1080x1920 (Instagram Reels), 30 fps, music and sound effects on. Keep all titles and key action inside the Reels safe zone (nothing important in the top 220 px or bottom 340 px).
+
+SELLING RULES (this video is an ad; its only goal is orders)
+- The first 1.5 seconds must stop the scroll: start mid-action on a strong, readable image plus a short hook line. No logos, no slow fades, no empty establishing shots at the start.
+- The product (white gift box with window and red bow, and the knitted items) must be on screen by second 5 and clearly readable again near the end.
+- Show the price «1 699 с» at least once before the end card.
+- Build in one "send this to someone" moment (a line or situation that makes viewers forward the Reel to a specific person). Shares in DMs are the strongest signal for reach.
+- End card max 3.5 seconds, and its last frame should visually rhyme with the first frame so the Reel loops smoothly.
+- All on-screen text in Russian, exactly as written in my request; big, short, high contrast.
+
+STYLE EXAMPLES
+If I give you an example of a style, copy only how it looks (palette, lighting, materials, line, texture, type) and how it moves (camera, timing, easing, transitions). Never copy its content, structure, shot order, characters, props or specific elements.
+
+THE WINTER STORYBOOK STYLE (default)
+- Cinematic winter palette: sky gradient from deep indigo (#1e2650) through dusk violet (#4a5a92) to a soft rose glow at the horizon (#e8b9a8). Snow is cool blue-white (#e8eef8) in shadow and warm cream where lamplight hits it. Distance fades into lavender haze.
+- Warmth is the hero: windows, lanterns and the gift itself glow warm amber (#ffcf87). Cold scenes slowly turn warm as the story goes on.
+- Brand accents are the most saturated things in frame: ribbon red (#a63a32), caramel (#d9a05b), cream knit (#fbf6ee), brand brown (#5a3e2b). The gift box is white with a window on the front, a red satin ribbon and a big red bow, and a small round "My Warm Box" sticker.
+- Simple rounded toy shapes. Characters have big round heads, dot eyes with white surrounds, rosy cheeks, short tapered arms with mitten hands. Knitted items show a soft chunky knit pattern.
+- Cel shading with 3 light bands, no photo textures. Thin dark outline (#2a2230) on characters and key objects only.
+- Cold moonlight from the upper right plus warm window/lamp light; soft shadows and a fill light so shadows never go black. Snow in 3 depth layers, soft bokeh, light film grain and vignette.
+- Titles in a warm serif (like Lora or Fraunces SemiBold), warm white with a soft shadow. Handwritten words in a friendly hand font (like Caveat Bold).
+- Everything eased, cameras always drift (slow push-ins, gentle orbits, parallax between foreground snow, characters and background). Secondary motion everywhere: scarf fringe sways, hair follows through, blinks, breath puffs in the cold, steam from tea. Squash and stretch on jumps and landings, anticipation before every big action. Dissolves between related shots, whip pans for energy, match cuts on action.
+
+THE PRODUCT (draw it exactly like this)
+"Тёплый бокс 5 в 1" from My Warm Box (Bishkek and Osh, Kyrgyzstan): a white gift box with a clear window on the front, red satin ribbon and big red bow, small round brown-on-cream "My Warm Box" sticker. Inside: a cream knitted beanie with a pompom, a cream knitted scarf with fringe, cream knitted gloves, latte-colored knitted socks, and a cream greeting card with a red heart. Price 1 699 с. Delivery across Kyrgyzstan; pickup in Bishkek (ТЦ Caravan, 2 этаж, 87B) and Osh (ТЦ Maxcom). Orders via Instagram Direct or WhatsApp.
+
+END CARD (same in every video unless I say otherwise)
+Cream background (#f4ece2), round My Warm Box logo (outlined gift icon above the words "My Warm Box" in brown #5a3e2b), title «Тёплый бокс 5 в 1», red price pill «1 699 с», line «Доставка по всему КР», two pin lines «Бишкек — ТЦ Caravan, 2 этаж, 87B» and «Ош — ТЦ Maxcom», and a pulsing button «Заказ в Direct / WhatsApp».
+
+PLANNING
+- Story: a character who wants something, what gets in the way, and how it turns out.
+- Explainer: one idea per beat, in the order a viewer needs them. Show the thing itself working and move the camera to reveal each step. Short labels only, and use real facts.
+- Write a short beat list with rough times. If I chose to plan together, show me the beat list plus a sheet of the main characters or key elements (front, three-quarter and side views) and wait for my OK before building.
+
+HOW TO BUILD IT
+- Make one self-contained HTML file in WebGL that plays with sound (click or space to play), with sets, characters and shots in code.
+- Every frame must depend only on the time t: no clocks, no Math.random, no state carried from the last frame. Use a seeded random instead.
+- Keep cue times (cuts, sound moments) in one place so picture and sound line up.
+- Render an MP4 frame by frame with headless Chromium (Playwright) and ffmpeg, using several workers in parallel, and add the sound at -14 LUFS.
+- Make music that suits the mood and sound effects on every action (steps, landings, pickups). Only add a voiceover if I ask.
+- Check a few stills before the full render.
+
+REVIEW BEFORE YOU DELIVER
+Make contact sheets (one frame per second) and check:
+- The first second is a strong, readable hook; the product appears by second 5; the price is shown; the end card loops back to the opening.
+- Each shot follows from the one before: same things in the same places, action continues across the cut.
+- Arms are short and tapered with mitten hands. No noodle arms, no limbs bending the wrong way.
+- Characters actually touch what they use, feet on the ground, nothing floats, sinks or clips through anything.
+- Every pickup and hand-off happens on screen. No disembodied close-up hands.
+- Faces read, titles and labels are readable on a phone, and sound lands on its action.
+Fix anything that fails and re-render. Then give me the HTML and the MP4.
+
+My animation:
